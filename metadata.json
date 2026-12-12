@@ -1,0 +1,6 @@
+{
+  "name": "MH BIM Technology",
+  "description": "Precision BIM, MEP engineering coordination, 3D clash detection, and Scan-to-BIM deliverables in Revit, Navisworks, and AutoCAD across desktop, tablet, and mobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

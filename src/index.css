@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-midnight: #101114;
+  --color-gold: #C9A34A;
+  --color-charcoal: #272B32;
+  --color-offwhite: #F5F5F2;
+  --color-muted: #A6A6A6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #101114;
+    color: #F5F5F2;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  button, .btn-font {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid #C9A34A;
+    outline-offset: 2px;
+  }
+}
+
+.bg-engineering-grid {
+  background-color: #101114;
+  background-image:
+    linear-gradient(to right, rgba(201, 163, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 163, 74, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
