@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Layers } from 'lucide-react';
+import { resolveAssetUrl } from '../data/defaultSiteData';
 
 interface ResilientImageProps {
   src: string;
@@ -14,9 +15,14 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   className = 'h-full w-full object-cover',
   fallbackTitle,
 }) => {
+  const resolvedSrc = resolveAssetUrl(src);
   const [failed, setFailed] = useState(false);
 
-  if (failed || !src) {
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
+
+  if (failed || !resolvedSrc) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1C1E24] to-[#101114] p-6 text-center">
         <Layers className="h-9 w-9 text-[#C9A34A]/80" aria-hidden="true" />
@@ -29,7 +35,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
